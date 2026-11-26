@@ -16,17 +16,24 @@ Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (l
 | Cấu hình | Xóa | Thêm | Sửa | Chi phí |
 |---|---:|---:|---:|---:|
 | Gốc | 85 | 5 | 8 | 34.5 |
-| `best_config.json` | | | | |
+| `best_config.json` | 14 | 10 | 6 | 17.2 |
 
-- Tham số đã đổi trong `best_config.json`: ...
-- Kết quả leave-one-out (dán các dòng `scripts/pp_sweep.py` in ra): ...
+- Tham số đã đổi trong `best_config.json`: `score_thr` từ `0.1` lên `0.5`; `min_points` giữ nguyên `0`. Đây là cấu hình có chi phí thấp nhất trong 15 cấu hình đã thử trên tập A; các mức `min_points=0,5,10` cùng đạt 17,2 khi `score_thr=0.5`.
+- Kết quả leave-one-out:
+
+```text
+s01f59: cấu hình chọn {'score_thr': '0.5', 'min_points': '0'} → 8.2 (tốt nhất có thể 8.2)
+s03f31: cấu hình chọn {'score_thr': '0.5', 'min_points': '0'} → 3.7 (tốt nhất có thể 3.7)
+s05f48: cấu hình chọn {'score_thr': '0.5', 'min_points': '0'} → 5.3 (tốt nhất có thể 5.3)
+```
+
 - Cấu hình có ổn định trên từng frame không? Vì sao tôi vẫn chọn (hoặc không chọn) nó: ...
 
 ## 3. Trước/sau (bước 8)
 
-![so sánh](../../d14_039/compare/<frame>.jpg)
+![so sánh](../../d14_039/compare/s01f59.jpg)
 
-- `scripts/pp_compare.py` báo giảm (hoặc tăng) ...% công sửa trên tập A.
+- Chi phí trên tập A giảm từ 34,5 xuống 17,2, tương đương khoảng 50,1% theo công thức của bài (script làm tròn khi hiển thị phần trăm).
 - Dự đoán ở mục 1 đúng hay sai? Giải thích bằng số box xóa/thêm/sửa: ...
 
 ## 4. Tập B
