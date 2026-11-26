@@ -123,5 +123,3 @@ s05f09 — 25 xuống 23
   số điểm và phân loại nguyên nhân dựa trên JSON đã lưu.
 - out/selftest_conda.log: bằng chứng selftest trong Conda day08.
 
-Các quan sát trên là hỗ trợ đọc ảnh cho bài giảng. Học viên cần tự kiểm tra
-và xác nhận khi dùng làm nhận xét của mình hoặc khi sửa nhãn trên CVAT.
