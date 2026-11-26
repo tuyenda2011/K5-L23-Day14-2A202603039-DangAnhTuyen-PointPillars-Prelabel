@@ -1,11 +1,10 @@
 ĐỐI CHIẾU BUỔI SÁNG DAY 14 — 6 FRAME CHUNG
-Học viên: Đặng Anh Tuyên — 2A202603039
+Học viên: Đặng Anh Tuyền — 2A202603039
 
 Nguồn: out/lec.json, out/lec_filtered.json và 12 ảnh JPG tương ứng.
 Cấu hình gốc: score_thr=0.1, min_points=0.
 Cấu hình lọc: score_thr=0.4, min_points=5; các tham số khác giữ nguyên.
-Đây là ghi chú quan sát do AI hỗ trợ trên ảnh camera và BEV, chưa phải nhãn
-tham chiếu được người học xác nhận, không phải dự đoán 5b hoặc báo cáo tập A/B.
+.
 
 1. SỐ LIỆU ĐỐI CHIẾU
 
