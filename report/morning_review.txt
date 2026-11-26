@@ -1,0 +1,128 @@
+ĐỐI CHIẾU BUỔI SÁNG DAY 14 — 6 FRAME CHUNG
+Học viên: Đặng Anh Tuyên — 2A202603039
+
+Nguồn: out/lec.json, out/lec_filtered.json và 12 ảnh JPG tương ứng.
+Cấu hình gốc: score_thr=0.1, min_points=0.
+Cấu hình lọc: score_thr=0.4, min_points=5; các tham số khác giữ nguyên.
+Đây là ghi chú quan sát do AI hỗ trợ trên ảnh camera và BEV, chưa phải nhãn
+tham chiếu được người học xác nhận, không phải dự đoán 5b hoặc báo cáo tập A/B.
+
+1. SỐ LIỆU ĐỐI CHIẾU
+
+Frame     Gốc   Lọc   Bị loại
+s02f07     31    24      7
+s03f15     24    20      4
+s05f40     35    20     15
+s01f39     38    20     18
+s03f18     32    21     11
+s05f09     25    23      2
+Tổng      185   128     57
+
+57 box bị loại tương đương 30,81% số dự đoán ban đầu. Đây là mức giảm số box,
+không phải phần trăm tăng độ chính xác hoặc tiết kiệm công sửa.
+Theo lớp dự đoán: 37 Car, 16 Cyclist, 4 Pedestrian bị loại.
+Đối chiếu lớp và toàn bộ hình học box trong JSON xác nhận 128 box còn lại
+đều đã có trong bộ gốc; không có box mới. pp_id không được dùng để ghép giữa
+hai lần chạy vì ID có thể được đánh lại sau lọc.
+
+2. QUAN SÁT TỪNG FRAME
+
+s02f07 — 31 xuống 24
+- Camera 08/09: một số box đỏ nằm dọc dải cây, vỉa hè và vùng không thấy rõ
+  xe tương ứng đã biến mất. Đây là các ứng viên box thừa được lọc hợp lý.
+- Xe con đen phía trước và nhóm người/xe hai bánh ở vùng giao cắt vẫn có
+  box trong bộ lọc. Tuy nhiên, không thể xác nhận cả 7 box bị loại đều sai.
+- Box Cyclist gốc #29 ở khoảng 33,6 m có score 0,2611 và 20 điểm bị loại;
+  vật thể nhỏ/xa tại vùng này cần kiểm tra trực tiếp thêm để xác định có sót.
+- Các xe buýt lớn trong camera chưa được biểu diễn đúng và đầy đủ bằng một
+  cuboid theo thân xe; việc lọc không giải quyết được hạn chế này.
+
+s03f15 — 24 xuống 20
+- Camera 05/06: xe van xám sát bên hiện rõ trong ảnh; box bao xe ở bộ gốc
+  biến mất ở bộ lọc. Đây là dấu hiệu cụ thể của việc làm mất phát hiện trên
+  vật thể thật, dù box gốc vẫn có thể cần chỉnh kích thước hoặc lớp.
+- Box Car gốc #23 có score 0,2814 và 1.243 điểm ở vị trí sát bên là ứng viên
+  cần kiểm tra cho trường hợp này; có nhiều điểm không bảo đảm score cao.
+- Box Car sát gốc LiDAR (#21, tâm khoảng -0,43; -0,13 m) cũng bị loại;
+  vị trí này nghi liên quan xe mang cảm biến, cần xác nhận trên point cloud.
+- Camera 08: nhiều box đỏ trên hàng rào/cây vẫn còn sau lọc. Tăng score
+  không loại hết các phát hiện sai ở hậu cảnh.
+
+s05f40 — 35 xuống 20
+- Camera 05/06/08/09: nhiều box nhỏ trên cây và bụi cây biến mất; một số
+  Cyclist dự đoán không có người/xe hai bánh rõ ràng tương ứng trên ảnh.
+  Đây là vùng có dấu hiệu giảm box thừa.
+- Camera 01/03: xe tải/van xanh phía trước còn hiện rõ nhưng box bao xe
+  trong bộ gốc biến mất ở bộ lọc. Bộ lọc có nguy cơ làm tăng phần phải thêm.
+- Box Car gốc #34 ở x=-2,6669 m, y=-23,0676 m, score=0,2897, npts=377 là
+  ứng viên tương ứng xe phía trước; cần xác nhận lớp theo guideline khi sửa.
+- Xe buýt sát bên chưa có cuboid khớp đầy đủ thân xe ở cả hai cấu hình.
+  Các mảnh box trên thân xe không đồng nghĩa với phát hiện đúng một Bus.
+
+s01f39 — 38 xuống 20
+- Camera 05/06: bớt box xanh nhỏ chồng lên thân xe trắng hoặc vùng sát xe;
+  camera 07/08: bớt box quanh cây, dải phân cách. Đây là các ứng viên giảm
+  nhiễu. Xe trắng lớn sát bên vẫn giữ được box chính.
+- Camera 09: xe con tối màu gần giữa ảnh có box ở bộ gốc nhưng mất box
+  ở bộ lọc, cho thấy nguy cơ bỏ sót xe thật.
+- Cả 2 Pedestrian dự đoán đều bị loại; chưa đủ căn cứ để coi cả hai là sai.
+  Không suy ra số người thật bị bỏ sót chỉ từ tên lớp dự đoán.
+
+s03f18 — 32 xuống 21
+- Camera 05/06: một số box đỏ trên cổng/hàng rào biến mất, là ứng viên
+  box thừa được loại bỏ.
+- Camera 07/08: box xanh trên nhóm người đi xe hai bánh gần camera còn
+  được giữ; nhưng camera 01/07 cho thấy box Cyclist ở nhóm đi xa hơn đã
+  biến mất. Đây là vùng cần kiểm tra khả năng mất phát hiện thật.
+- Camera 09: một số box trên dãy xe đỗ xa biến mất; ảnh cho thấy có xe thật
+  trong dãy này, nên không thể coi toàn bộ 10 Car bị loại là box thừa.
+- Vẫn còn box rất lớn chiếu qua vùng ảnh rộng; cần kiểm tra BEV và vị trí
+  3D trước khi kết luận chỉ dựa vào hình chiếu phối cảnh.
+
+s05f09 — 25 xuống 23
+- Các xe rõ ở giữa giao lộ vẫn được giữ box; thay đổi tổng thể nhỏ nhất.
+- Car gốc #23 nằm sát gốc LiDAR (x=0,1146; y=0,6432 m), score=0,3999,
+  npts=462 bị loại. Box lớn chiếu qua camera 01/03 không còn; đây là dấu
+  hiệu loại được box liên quan xe mang cảm biến hoặc vùng sát cảm biến.
+- Pedestrian gốc #24, score=0,3993, npts=14, cách khoảng 30 m cũng bị loại.
+  Ảnh tổng hợp chưa đủ rõ để xác nhận là người thật hay báo sai; cần kiểm
+  tra vùng này trên ảnh gốc/point cloud, không kết luận đã lọc đúng.
+- Xe tải lớn thấy ở camera 09 chưa có box khớp đầy đủ trong cả hai bộ.
+
+3. NHẬN XÉT VỀ THAM SỐ VÀ GIỚI HẠN
+
+- Theo giá trị đã lưu trong JSON: 54 box bị loại do score thấp nhưng đủ
+  điểm; 2 box vi phạm cả score và số điểm; 1 box đủ score nhưng dưới 5 điểm.
+  Trong lần thử này, thay đổi score là nguyên nhân chính của số box giảm.
+- Các score trong JSON đã làm tròn; không dùng chúng để suy ra chính xác
+  mọi quyết định tại sát ngưỡng nếu chưa kiểm tra giá trị nội bộ.
+- Một số box có hàng trăm hoặc hơn nghìn điểm vẫn bị loại do score thấp.
+  Số điểm không thay thế cho việc kiểm tra vật thể và hình học cuboid.
+- Cấu hình lọc giảm nhiễu nhưng đồng thời làm mất một số box trên xe thật.
+  Vì vậy chưa có cơ sở chọn nó là cấu hình tốt hơn cho mọi frame.
+- Chưa có nhãn tham chiếu được kiểm tra cho 6 frame này, nên không tính
+  precision, recall, tổng FP/FN hay mức giảm chi phí sửa từ ảnh tổng hợp.
+- Không dùng nhãn Labels-VF của coach. Các nhận xét không xác nhận toàn bộ
+  128 box còn lại đúng lớp, đúng tâm, kích thước và góc xoay.
+
+4. CÁC ĐIỂM CẦN HIỂU TRONG BUỔI SÁNG
+
+- VF sang KITTI: x_KITTI=-y_VF, y_KITTI=x_VF. Kết quả được đưa về hệ VF
+  trước khi lưu JSON. Dữ liệu được xử lý bằng model KITTI đã huấn luyện sẵn.
+- passes=4 chạy bốn lượt xoay để bao phủ 360 độ rồi ghép, loại trùng box.
+- Chỉ xét đối tượng trong bán kính ngang 50 m khi đo công sửa theo bài.
+- Công thức: 0,3*xóa + 1,0*thêm + 0,5*sửa. Đơn vị là chi phí quy ước,
+  không phải giờ công. Bỏ sót có thể đắt hơn việc giữ một box thừa để xóa.
+- Không huấn luyện lại model trong phần sáng; thay ngưỡng là lọc dự đoán.
+
+5. FILE ĐỂ KIỂM TRA LẠI
+
+- out/lec_png/<frame>.jpg và out/lec_filtered_png/<frame>.jpg: 6 cặp ảnh
+  đã xem, mỗi ảnh gồm 7 camera và BEV.
+- out/morning_counts.csv: số lượng box theo frame.
+- out/morning_removed_boxes.json: 57 box bị loại cùng hình học, score,
+  số điểm và phân loại nguyên nhân dựa trên JSON đã lưu.
+- out/selftest_conda.log: bằng chứng selftest trong Conda day08.
+
+Các quan sát trên là hỗ trợ đọc ảnh cho bài giảng. Học viên cần tự kiểm tra
+và xác nhận khi dùng làm nhận xét của mình hoặc khi sửa nhãn trên CVAT.

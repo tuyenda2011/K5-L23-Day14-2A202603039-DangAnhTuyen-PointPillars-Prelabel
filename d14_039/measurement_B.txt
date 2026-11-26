@@ -1,0 +1,14 @@
+frame     box  lớp
+s01f14     12  {'Car': 10, 'Pedestrian': 1, 'Cyclist': 1}  cảnh báo kích thước=0  2.2s  | xóa 4 thêm 2 sửa 2 → chi phí 4.2
+s01f31      8  {'Car': 6, 'Cyclist': 2}  cảnh báo kích thước=0  1.8s  | xóa 2 thêm 1 sửa 0 → chi phí 1.6
+s01f49     14  {'Car': 11, 'Cyclist': 3}  cảnh báo kích thước=0  1.9s  | xóa 0 thêm 6 sửa 4 → chi phí 8.0
+s02f00      7  {'Car': 6, 'Cyclist': 1}  cảnh báo kích thước=0  2.2s  | xóa 1 thêm 3 sửa 0 → chi phí 3.3
+s02f19     19  {'Car': 15, 'Cyclist': 4}  cảnh báo kích thước=0  2.2s  | xóa 8 thêm 4 sửa 3 → chi phí 7.9
+s02f46     10  {'Car': 8, 'Cyclist': 2}  cảnh báo kích thước=0  1.9s  | xóa 4 thêm 2 sửa 2 → chi phí 4.2
+s03f10     12  {'Car': 12}  cảnh báo kích thước=0  1.8s  | xóa 2 thêm 5 sửa 1 → chi phí 6.1
+s03f40      4  {'Car': 3, 'Cyclist': 1}  cảnh báo kích thước=0  1.8s  | xóa 0 thêm 1 sửa 0 → chi phí 1.0
+s03f55     12  {'Car': 8, 'Cyclist': 4}  cảnh báo kích thước=0  1.9s  | xóa 4 thêm 3 sửa 2 → chi phí 5.2
+s04f00     15  {'Car': 14, 'Cyclist': 1}  cảnh báo kích thước=0  1.9s  | xóa 1 thêm 3 sửa 5 → chi phí 5.8
+s04f27     16  {'Car': 15, 'Cyclist': 1}  cảnh báo kích thước=1  2.0s  | xóa 0 thêm 0 sửa 1 → chi phí 0.5
+s04f53      9  {'Car': 9}  cảnh báo kích thước=0  2.0s  | xóa 1 thêm 0 sửa 4 → chi phí 2.3
+TỔNG (12 frame có nhãn): GT 141, dự đoán 138, khớp 111, xóa 27, thêm 30, sửa 24 → chi phí 50.1
